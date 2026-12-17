@@ -1,2 +1,7 @@
-﻿     Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
-  game.vcxproj -> C:\Users\rgroc\git\quake2-gameMod\game\release\gamex86.dll
+﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(524,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  g_weapon.c
+C:\Users\rgroc\git\quake2-gameMod\game\g_weapon.c(476,68): warning C4100: 'plane': unreferenced parameter
+  p_pokemon.c
+  Generating Code...
+     Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
+  game.vcxproj -> C:\Program Files (x86)\Steam\steamapps\common\Quake 2\rmod\gamex86.dll

@@ -42,6 +42,7 @@ C:\Users\rgroc\git\quake2-gameMod\game\m_supertank.c;C:\Users\rgroc\git\quake2-g
 C:\Users\rgroc\git\quake2-gameMod\game\m_tank.c;C:\Users\rgroc\git\quake2-gameMod\game\release\m_tank.obj
 C:\Users\rgroc\git\quake2-gameMod\game\p_client.c;C:\Users\rgroc\git\quake2-gameMod\game\release\p_client.obj
 C:\Users\rgroc\git\quake2-gameMod\game\p_hud.c;C:\Users\rgroc\git\quake2-gameMod\game\release\p_hud.obj
+C:\Users\rgroc\git\quake2-gameMod\game\p_pokemon.c;C:\Users\rgroc\git\quake2-gameMod\game\release\p_pokemon.obj
 C:\Users\rgroc\git\quake2-gameMod\game\p_trail.c;C:\Users\rgroc\git\quake2-gameMod\game\release\p_trail.obj
 C:\Users\rgroc\git\quake2-gameMod\game\p_view.c;C:\Users\rgroc\git\quake2-gameMod\game\release\p_view.obj
 C:\Users\rgroc\git\quake2-gameMod\game\p_weapon.c;C:\Users\rgroc\git\quake2-gameMod\game\release\p_weapon.obj

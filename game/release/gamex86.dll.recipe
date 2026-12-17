@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\Users\rgroc\git\quake2-gameMod\game\release\gamex86.dll</FullPath>
+      <FullPath>C:\Program Files (x86)\Steam\steamapps\common\Quake 2\rmod\gamex86.dll</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

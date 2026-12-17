@@ -760,6 +760,9 @@ void ClientBeginServerFrame (edict_t *ent);
 //
 void player_pain (edict_t *self, edict_t *other, float kick, int damage);
 void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point);
+void store_monster(char *mon);
+void release_monster();
+qboolean has_monster();
 
 //
 // g_svcmds.c

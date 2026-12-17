@@ -306,6 +306,7 @@ Fires a single blaster bolt.  Used by the blaster and hyper blaster.
 void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *surf)
 {
 	int		mod;
+	qboolean	catch;
 
 	if (other == self->owner)
 		return;
@@ -321,11 +322,31 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 
 	if (other->takedamage)
 	{
-		if (self->spawnflags & 1)
+		if (self->spawnflags & 1) {
 			mod = MOD_HYPERBLASTER;
-		else
-			mod = MOD_BLASTER;
-		T_Damage (other, self, self->owner, self->velocity, self->s.origin, plane->normal, self->dmg, 1, DAMAGE_ENERGY, mod);
+			catch = false;
+		}
+
+		else {
+		mod = MOD_BLASTER;
+		catch = true;
+	}
+		if (!catch || !other->enemy)
+			T_Damage (other, self, self->owner, self->velocity, self->s.origin, plane->normal, self->dmg, 1, DAMAGE_ENERGY, mod);
+		else if (other->enemy)
+		{
+			if (has_monster() == true)
+			{
+				gi.centerprintf(self->owner, "Failed to Catch: Already Have a Monster");
+			}
+			else
+			{
+				gi.centerprintf(self->owner, "Catching: %s \n", other->classname);
+				store_monster(other->classname);
+				T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 9999, 1, DAMAGE_ENERGY, mod);
+			}
+
+		}
 	}
 	else
 	{
