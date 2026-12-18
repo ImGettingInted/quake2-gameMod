@@ -361,6 +361,7 @@ void FoundTarget (edict_t *self)
 
 	if (!self->combattarget)
 	{
+		gi.dprintf("hunt target?\n");
 		HuntTarget (self);
 		return;
 	}
@@ -370,6 +371,7 @@ void FoundTarget (edict_t *self)
 	{
 		self->goalentity = self->movetarget = self->enemy;
 		HuntTarget (self);
+		gi.dprintf("combat target not found\n\n");
 		gi.dprintf("%s at %s, combattarget %s not found\n", self->classname, vtos(self->s.origin), self->combattarget);
 		return;
 	}
@@ -419,7 +421,57 @@ qboolean FindTarget (edict_t *self)
 		}
 
 		//FIXME look for monsters?
-		return false;
+		//Trying to fix :D - ruben
+		if (self->enemy && self->enemy->inuse && self->enemy->health > 0)
+		{
+			return false;
+		}
+
+		int i;
+		edict_t* ent;
+		for (i = 1, ent = &g_edicts[1]; i < globals.num_edicts; i++, ent++)
+		{
+			if (ent == self)
+			{
+			gi.dprintf("Ent is self\n");
+			continue;
+			}
+			else if (ent == client)
+			{
+				gi.dprintf("Ent is client\n");
+				continue;
+			}
+			else if (!(ent->svflags & SVF_MONSTER))
+			{
+				gi.dprintf("Ent is not a monster\n");
+				continue;
+			}
+			else if (ent->health <= 0)
+			{
+				gi.dprintf("Ent is dead\n");
+				continue;
+			}
+			else if (ent->monsterinfo.aiflags & AI_GOOD_GUY)
+			{
+				gi.dprintf("Ent is ally\n");
+				continue;
+			}
+			else if (!visible(self, ent))
+			{
+				gi.dprintf("Ent is not visible\n");
+				continue;
+			}
+
+			gi.dprintf("assigning %s as enemy\n", ent->classname);
+			self->enemy = ent;
+			FoundTarget(self);
+			gi.dprintf("returning true\n");
+			return true;
+			break;
+		}
+
+		
+		
 	}
 
 	// if we're going to a combat point, just proceed

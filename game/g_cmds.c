@@ -899,28 +899,44 @@ void Cmd_PlayerList_f(edict_t *ent)
 	gi.cprintf(ent, PRINT_HIGH, "%s", text);
 }
 
-
-
-void Cmd_CatchMonster(edict_t* ent)
-{
-	char monster = gi.args();
-	char msg[128];
-	Com_sprintf(msg, sizeof(msg), "Catching %s\n", monster);
-	//Store the monster
-	store_monster(monster);
-	gi.cprintf(ent, PRINT_HIGH, msg);
-	//gi.cprintf(ent, PRINT_HIGH, "Catching");
-}
-
-
 void Cmd_ReleaseMonster(edict_t* ent)
 {
-	char monster = gi.args();
-	char msg[128];
-	Com_sprintf(msg, sizeof(msg), "Releasing %s\n", monster);
+	if (has_monster() == false)
+	{
+		gi.cprintf(ent, PRINT_HIGH, "Nothing to release");
+		return;
+	}
+
+	char *monster = get_monster();
+	vec3_t spawn_point, spawn_angle, forward;
+	VectorSet(spawn_angle, 0, ent->s.angles[YAW], 0);
+	AngleVectors(spawn_angle, forward, NULL, NULL);
+	VectorMA(ent->s.origin, 100.0f, forward, spawn_point);
+	spawn_point[2] += 16.0f;
+
+	edict_t *ally = G_Spawn();
+
+	ally->classname = monster;
+
+	VectorCopy(spawn_point, ally->s.origin);
+	VectorCopy(spawn_angle, ally->s.angles);
+
+	ally->monsterinfo.aiflags |= AI_GOOD_GUY;
+
+	
+	ED_CallSpawn(ally);
+	/*
+	if (Q_stricmp(get_monster(), "monster_soldier") == 0)
+	{
+		SP_monster_soldier(ally);
+	}
+	else if (Q_stricmp(get_monster(), "monster_soldier_light") == 0)
+	{
+		SP_monster_soldier_light(ally);
+	}
+*/
 
 	release_monster();
-	gi.cprintf(ent, PRINT_HIGH, msg);
 }
 
 
@@ -1011,8 +1027,6 @@ void ClientCommand (edict_t *ent)
 		Cmd_Wave_f(ent);
 	else if (Q_stricmp(cmd, "playerlist") == 0)
 		Cmd_PlayerList_f(ent);
-	else if (Q_stricmp(cmd, "catch") == 0)
-		Cmd_CatchMonster(ent);
 	else if (Q_stricmp(cmd, "release") == 0)
 		Cmd_ReleaseMonster(ent);
 	else	// anything that doesn't match a command will be a chat

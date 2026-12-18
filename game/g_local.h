@@ -763,6 +763,10 @@ void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damag
 void store_monster(char *mon);
 void release_monster();
 qboolean has_monster();
+char *get_monster();
+void ED_CallSpawn(edict_t* ent);
+void SP_monster_soldier(edict_t* self);
+void SP_monster_soldier_light(edict_t* self);
 
 //
 // g_svcmds.c

@@ -345,7 +345,10 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 				store_monster(other->classname);
 				T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 9999, 1, DAMAGE_ENERGY, mod);
 			}
-
+		}
+		else
+		{
+			gi.centerprintf(self->owner, "Failed to Catch: Not an enemy");
 		}
 	}
 	else
