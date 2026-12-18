@@ -1,3 +1,22 @@
+Welcome to Pokemon in Quake 2, by Ruben Gonzalez.
+
+In order to capture enemies, you must shoot them with the blaster. This will 
+capture them, and store them to be released later. Only one monster can be 
+held at a time. In order to release a monster, you must use the command 
+"release" (I recommend binding it to the F key). 
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 This is the complete source code for Quake 2, version 3.19, buildable with
 visual C++ 6.0.  The linux version should be buildable, but we haven't
