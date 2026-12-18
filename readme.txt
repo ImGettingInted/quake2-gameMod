@@ -1,4 +1,6 @@
 Welcome to Pokemon in Quake 2, by Ruben Gonzalez.
+In order to download the mod, install the .zip file and insert 
+it into the Quake 2 folder. Then make a shortcut with the argument "+set game rmod".
 
 In order to capture enemies, you must shoot them with the blaster. This will 
 capture them, and store them to be released later. Only one monster can be 
