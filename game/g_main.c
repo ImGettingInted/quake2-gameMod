@@ -408,11 +408,12 @@ void G_RunFrame(void)
 				{
 					if ((int)(level.time * 10) % 5 == 0)
 					{
-						gi.dprintf("%s is taking Poison damage!", ent->classname);
+						gi.dprintf("%s is taking Poison damage!\n", ent->classname);
 						T_Damage(ent, ent, ent, vec3_origin, ent->s.origin, vec3_origin, 1, 0, DAMAGE_NO_ARMOR, MOD_UNKNOWN);
 					}
 					else if (ent->dot_timer < level.time)
 					{
+						gi.dprintf("%s has recovered!\n", ent->classname);
 						ent->dot_type = "none";
 						ent->dot_timer = 0;
 					}
@@ -425,28 +426,29 @@ void G_RunFrame(void)
 				{
 					if ((int)(level.time * 10) % 5 == 0)
 					{
-						gi.dprintf("%s is taking burn damage!", ent->classname);
+						gi.dprintf("%s is taking burn damage!\n", ent->classname);
 						T_Damage(ent, ent, ent, vec3_origin, ent->s.origin, vec3_origin, 1, 0, DAMAGE_NO_ARMOR, MOD_UNKNOWN);
 					}
 					else if (ent->dot_timer < level.time)
 					{
+						gi.dprintf("%s has recovered!\n", ent->classname);
 						ent->dot_type = "none";
 						ent->dot_timer = 0;
 					}
 				}
 			}
-
 			if (Q_stricmp(ent->dot_type, "paralysis") == 0)
 			{
 				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
 				{
-					if ((int)(level.time * 10) % 2 == 0)
+					if ((int)(level.time * 10) % 5 == 0)
 					{
-						gi.dprintf("%s is paralyzed!", ent->classname);
+						gi.dprintf("%s is slightly paralyzed!\n", ent->classname);
 						continue;
 					}
 					else if (ent->dot_timer < level.time)
 					{
+						gi.dprintf("%s has recovered!\n", ent->classname);
 						ent->dot_type = "none";
 						ent->dot_timer = 0;
 					}
@@ -457,13 +459,14 @@ void G_RunFrame(void)
 			{
 				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
 				{
-					if ((int)(level.time * 10) % 2 == 0)
+					if ((int)(level.time * 10) % 5 == 0)
 					{
-						gi.dprintf("%s is asleep!", ent->classname);
+						gi.dprintf("%s is slightly asleep!\n", ent->classname);
 						continue;
 					}
 					else if (ent->dot_timer < level.time)
 					{
+						gi.dprintf("%s has recovered!\n", ent->classname);
 						ent->dot_type = "none";
 						ent->dot_timer = 0;
 					}
@@ -474,13 +477,14 @@ void G_RunFrame(void)
 			{
 				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
 				{
-					if ((int)(level.time * 10) % 2 == 0)
+					if ((int)(level.time * 10) % 5 == 0)
 					{
-						gi.dprintf("%s is frozen!", ent->classname);
+						gi.dprintf("%s is slightly frozen!\n", ent->classname);
 						continue;
 					}
 					else if (ent->dot_timer < level.time)
 					{
+						gi.dprintf("%s has recovered!\n", ent->classname);
 						ent->dot_type = "none";
 						ent->dot_timer = 0;
 					}

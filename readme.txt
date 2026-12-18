@@ -29,10 +29,11 @@ Magnet - Boosts attack of Electric type moves
 Miracle Seed - Boosts attack of Grass type moves
 
 
+Recommended Controls:
+F - Send out Monster to attack (release)
+V - command monster to return (command return)
 
-
-
-
+? - command monster to be free (command free)
 
 
 This is the complete source code for Quake 2, version 3.19, buildable with

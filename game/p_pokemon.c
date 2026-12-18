@@ -16,6 +16,8 @@ void store_monster(char *mon)
 	strncpy(captured_monster, mon, sizeof(captured_monster));
 	has_mon = true;
 	stored_mon = true;
+	strncpy(taught_move, "Basic Attack", sizeof(taught_move));
+	monster_held_item = "No Item";
 }
 
 
@@ -51,7 +53,7 @@ void free_monster()
 	strncpy(captured_monster, "NONE", sizeof(captured_monster));
 	has_mon = false;
 	monster = NULL;
-	strncpy(taught_move, "none", sizeof(taught_move));
+	strncpy(taught_move, "Basic Attack", sizeof(taught_move));
 }
 void set_has_monster(qboolean boo)
 {

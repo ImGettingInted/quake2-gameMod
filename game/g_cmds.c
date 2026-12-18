@@ -917,7 +917,7 @@ void Cmd_ReleaseMonster(edict_t* ent)
 	edict_t *ally = G_Spawn();
 
 	ally->classname = monster;
-
+	
 	VectorCopy(spawn_point, ally->s.origin);
 	VectorCopy(spawn_angle, ally->s.angles);
 

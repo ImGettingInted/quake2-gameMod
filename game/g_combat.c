@@ -408,7 +408,9 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		if (!damage)
 			damage = 1;
 	}
-
+	damage *= .25;
+	if (!damage)
+		damage = 1;
 	client = targ->client;
 
 	if (dflags & DAMAGE_BULLET)
@@ -625,11 +627,6 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 				targ->dot_timer = temp;
 			}
 		}
-		else
-		{
-			gi.dprintf("%s is attacking with a basic attack!\n", attacker->classname);
-		}
-
 
 		targ->health = targ->health - take;
 			

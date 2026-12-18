@@ -1,17 +1,10 @@
 ﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(524,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
-  p_client.c
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(70,42): warning C4100: 'self': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(179,66): warning C4100: 'damage': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(179,56): warning C4100: 'kick': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(179,43): warning C4100: 'other': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(179,28): warning C4100: 'self': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(211,46): warning C4100: 'inflictor': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(501,91): warning C4100: 'point': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(956,89): warning C4100: 'point': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(956,60): warning C4100: 'attacker': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(956,40): warning C4100: 'inflictor': unreferenced parameter
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(1396,3): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(1401,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
-C:\Users\rgroc\git\quake2-gameMod\game\p_client.c(1441,2): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+  g_main.c
+C:\Users\rgroc\git\quake2-gameMod\game\g_main.c(148,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\rgroc\git\quake2-gameMod\game\g_main.c(160,2): warning C4996: 'vsprintf': This function or variable may be unsafe. Consider using vsprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\rgroc\git\quake2-gameMod\game\g_main.c(233,7): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\rgroc\git\quake2-gameMod\game\g_main.c(235,7): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\rgroc\git\quake2-gameMod\game\g_main.c(239,9): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\rgroc\git\quake2-gameMod\game\g_main.c(252,8): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
      Creating library .\..\release\gamex86.lib and object .\..\release\gamex86.exp
   game.vcxproj -> C:\Program Files (x86)\Steam\steamapps\common\Quake 2\rmod\gamex86.dll
