@@ -903,7 +903,7 @@ void Cmd_ReleaseMonster(edict_t* ent)
 {
 	if (has_monster() == false || get_spawned_monster() != NULL)
 	{
-		gi.cprintf(ent, PRINT_HIGH, "Nothing to release");
+		gi.cprintf(ent, PRINT_HIGH, "Nothing to release\n");
 		return;
 	}
 
@@ -949,13 +949,13 @@ void Cmd_TeachMove(edict_t* ent)
 {
 	if (!has_monster())
 	{
-		gi.cprintf(ent, PRINT_HIGH, "No monster to teach");
+		gi.cprintf(ent, PRINT_HIGH, "No monster to teach\n");
 		return;
 	}
 
 	if (get_spawned_monster() != NULL)
 	{
-		gi.cprintf(ent, PRINT_HIGH, "Monster can only be taught while held");
+		gi.cprintf(ent, PRINT_HIGH, "Monster can only be taught while held\n");
 		return;
 	}
 
@@ -978,12 +978,12 @@ Blizzard - Inflicts Frozen effect*/
 	{
 		strncpy(taught_move, move, sizeof(taught_move));
 		gi.dprintf("Taught Move: %s.\n", move);
-		gi.cprintf(ent, PRINT_HIGH, "Teaching %s %s", get_monster(), move);
+		gi.cprintf(ent, PRINT_HIGH, "Teaching %s %s\n", get_monster(), move);
 
 	}
 	else
 	{
-		gi.cprintf(ent, PRINT_HIGH, "%s is not a valid move.", move);
+		gi.cprintf(ent, PRINT_HIGH, "%s is not a valid move.\n", move);
 	}
 		
 }
@@ -992,8 +992,7 @@ void Cmd_Command(edict_t* ent)
 {
 	if (get_spawned_monster() == NULL)
 	{
-		gi.cprintf(ent, PRINT_HIGH, "No monster to command");
-		gi.cprintf(ent, PRINT_HIGH, "Send out the monster to command it.");
+		gi.cprintf(ent, PRINT_HIGH, "No monster to command, send out the monster to command it.\n");
 		return;
 	}
 	edict_t *mon;

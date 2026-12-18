@@ -1350,6 +1350,7 @@ void ClientBegin (edict_t *ent)
 		ent->classname = "player";
 		InitClientResp (ent->client);
 		PutClientInServer (ent);
+		gi.centerprintf(ent, "Welcome to Pokemon in Quake! \n (Made by Ruben Gonzalez) \nPress f1 to open the help screen.\n");
 	}
 
 	if (level.intermissiontime)

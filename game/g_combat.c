@@ -492,7 +492,7 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 			SpawnDamage (te_sparks, point, normal, take);
 
 		// Add different kinds of effects here
-		if (attacker->known_move != NULL)
+		if (attacker->known_move != NULL && Q_stricmp(attacker->known_move, "") != 0)
 		{
 			gi.dprintf("%s is attacking with %s!\n",attacker->classname, attacker->known_move);
 			if (Q_stricmp(attacker->known_move, "Poison Sting") == 0)
@@ -624,6 +624,10 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 				}
 				targ->dot_timer = temp;
 			}
+		}
+		else
+		{
+			gi.dprintf("%s is attacking with a basic attack!\n", attacker->classname);
 		}
 
 
