@@ -491,6 +491,141 @@ void T_Damage (edict_t *targ, edict_t *inflictor, edict_t *attacker, vec3_t dir,
 		else
 			SpawnDamage (te_sparks, point, normal, take);
 
+		// Add different kinds of effects here
+		if (attacker->known_move != NULL)
+		{
+			gi.dprintf("%s is attacking with %s!\n",attacker->classname, attacker->known_move);
+			if (Q_stricmp(attacker->known_move, "Poison Sting") == 0)
+			{
+				targ->dot_type = "poison";
+				float temp;
+				temp = level.time + 10.0f;
+				if (Q_stricmp(monster_held_item, "Poison Barb") == 0)
+				{
+					gi.dprintf("Monster is holding Poison Barb! Doubling poison time\n");
+					temp += 10.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Will-O-Wisp") == 0)
+			{
+				targ->dot_type = "burn";
+				float temp;
+				temp = level.time + 10.0f;
+				if (Q_stricmp(monster_held_item, "Charcoal") == 0)
+				{
+					gi.dprintf("Monster is holding Charcoal! Doubling burn time\n");
+					temp += 10.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Spore") == 0)
+			{
+				targ->dot_type = "sleep";
+				float temp;
+				temp = level.time + 5.0f;
+				if (Q_stricmp(monster_held_item, "Miracle Seed") == 0)
+				{
+					gi.dprintf("Monster is holding Miracle Seed! Doubling sleep time\n");
+					temp += 5.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Ice Beam") == 0)
+			{
+				targ->dot_type = "frozen";
+				float temp;
+				temp = level.time + 5.0f;
+				if (Q_stricmp(monster_held_item, "Never-Melt Ice") == 0)
+				{
+					gi.dprintf("Monster is holding Never-Melt Ice! Doubling frozen time\n");
+					temp += 5.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Stun Spore") == 0)
+			{
+				targ->dot_type = "paralysis";
+				float temp;
+				temp = level.time + 5.0f;
+				if (Q_stricmp(monster_held_item, "Miracle Seed") == 0)
+				{
+					gi.dprintf("Monster is holding Miracle Seed! Doubling paralysis time\n");
+					temp += 5.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Searing Shot") == 0)
+			{
+				targ->dot_type = "burn";
+				float temp;
+				temp = level.time + 10.0f;
+				if (Q_stricmp(monster_held_item, "Charcoal") == 0)
+				{
+					gi.dprintf("Monster is holding Charcoal! Doubling burn time\n");
+					temp += 10.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Sleep Powder") == 0)
+			{
+				targ->dot_type = "sleep";
+				float temp;
+				temp = level.time + 5.0f;
+				if (Q_stricmp(monster_held_item, "Miracle Seed") == 0)
+				{
+					gi.dprintf("Monster is holding Miracle Seed! Doubling sleep time\n");
+					temp += 5.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Gunk Shot") == 0)
+			{
+				targ->dot_type = "poison";
+				float temp;
+				temp = level.time + 10.0f;
+				if (Q_stricmp(monster_held_item, "Poison Barb") == 0)
+				{
+					gi.dprintf("Monster is holding Poison Barb! Doubling poison time\n");
+					temp += 10.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Discharge") == 0)
+			{
+				targ->dot_type = "paralysis";
+				float temp;
+				temp = level.time + 5.0f;
+				if (Q_stricmp(monster_held_item, "Magnet") == 0)
+				{
+					gi.dprintf("Monster is holding Magnet! Doubling paralysis time\n");
+					temp += 5.0f;
+				}
+				targ->dot_timer = temp;
+			}
+
+			else if (Q_stricmp(attacker->known_move, "Blizzard") == 0)
+			{
+				targ->dot_type = "frozen";
+				float temp;
+				temp = level.time + 5.0f;
+				if (Q_stricmp(monster_held_item, "Never-Melt Ice") == 0)
+				{
+					gi.dprintf("Monster is holding Never-Melt Ice! Doubling frozen time\n");
+					temp += 5.0f;
+				}
+				targ->dot_timer = temp;
+			}
+		}
+
 
 		targ->health = targ->health - take;
 			

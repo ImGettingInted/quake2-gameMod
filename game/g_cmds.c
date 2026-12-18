@@ -901,7 +901,7 @@ void Cmd_PlayerList_f(edict_t *ent)
 
 void Cmd_ReleaseMonster(edict_t* ent)
 {
-	if (has_monster() == false)
+	if (has_monster() == false || get_spawned_monster() != NULL)
 	{
 		gi.cprintf(ent, PRINT_HIGH, "Nothing to release");
 		return;
@@ -922,8 +922,10 @@ void Cmd_ReleaseMonster(edict_t* ent)
 	VectorCopy(spawn_angle, ally->s.angles);
 
 	ally->monsterinfo.aiflags |= AI_GOOD_GUY;
+	gi.dprintf("Giving monster %s.\n", taught_move);
+	ally->known_move = taught_move;
 
-	
+	gi.centerprintf(ent, "Releasing: %s", monster);
 	ED_CallSpawn(ally);
 	/*
 	if (Q_stricmp(get_monster(), "monster_soldier") == 0)
@@ -936,7 +938,91 @@ void Cmd_ReleaseMonster(edict_t* ent)
 	}
 */
 
-	release_monster();
+	release_monster(ally);
+}
+
+/// <summary>
+/// The monsters can have only 1 possible move at a time,
+/// and this would be the move they either start with or is taught to them.
+/// </summary>
+void Cmd_TeachMove(edict_t* ent)
+{
+	if (!has_monster())
+	{
+		gi.cprintf(ent, PRINT_HIGH, "No monster to teach");
+		return;
+	}
+
+	if (get_spawned_monster() != NULL)
+	{
+		gi.cprintf(ent, PRINT_HIGH, "Monster can only be taught while held");
+		return;
+	}
+
+	char* move = gi.args();
+/*Poison Sting - Inflicts Poison status effect
+Will-O-Wisp - Inflicts Burn status effect
+Stun Spore - Inflicts Paralysis status effect
+Ice Beam - Inflicts Frozen status effect
+Spore - Inflicts Sleep status effect
+Sleep Powder - Inflicts Sleep status effect
+Searing Shot - Inflicts Burn status effect
+Gunk Shot - Inflicts Poison status effect
+Discharge - Inflicts Paralysis effect
+Blizzard - Inflicts Frozen effect*/
+
+	if (Q_stricmp(move, "Poison Sting") == 0 || Q_stricmp(move, "Will-O-Wisp") == 0 || Q_stricmp(move, "Stun Spore") == 0 ||
+		Q_stricmp(move, "Ice Beam") == 0 || Q_stricmp(move, "Spore") == 0 || Q_stricmp(move, "Sleep Powder") == 0 ||
+		Q_stricmp(move, "Searing Shot") == 0 || Q_stricmp(move, "Gunk Shot") == 0 || Q_stricmp(move, "Discharge") == 0 ||
+		Q_stricmp(move, "Blizzard") == 0)
+	{
+		strncpy(taught_move, move, sizeof(taught_move));
+		gi.dprintf("Taught Move: %s.\n", move);
+		gi.cprintf(ent, PRINT_HIGH, "Teaching %s %s", get_monster(), move);
+
+	}
+	else
+	{
+		gi.cprintf(ent, PRINT_HIGH, "%s is not a valid move.", move);
+	}
+		
+}
+
+void Cmd_Command(edict_t* ent)
+{
+	if (get_spawned_monster() == NULL)
+	{
+		gi.cprintf(ent, PRINT_HIGH, "No monster to command");
+		gi.cprintf(ent, PRINT_HIGH, "Send out the monster to command it.");
+		return;
+	}
+	edict_t *mon;
+	mon = get_spawned_monster();
+	char* command;
+	command = gi.args();
+
+	if (Q_stricmp(command, "attack") == 0)
+	{
+
+	}
+	else if (Q_stricmp(command, "run") == 0)
+	{
+
+	}
+	else if (Q_stricmp(command, "free") == 0)
+	{
+		gi.cprintf(ent, PRINT_HIGH, "Setting %s free", mon->classname);
+		gi.centerprintf(ent, "Setting %s free", mon->classname);
+		free_monster();
+	}
+	else if (Q_stricmp(command, "return") == 0)
+	{
+		gi.cprintf(ent, PRINT_HIGH, "Returning: %s", mon->classname);
+		gi.centerprintf(ent, "Returning: %s", mon->classname);
+		G_FreeEdict(mon);
+		stored_mon = true;
+		remove_spawned_monster();
+	}
 }
 
 
@@ -1029,6 +1115,10 @@ void ClientCommand (edict_t *ent)
 		Cmd_PlayerList_f(ent);
 	else if (Q_stricmp(cmd, "release") == 0)
 		Cmd_ReleaseMonster(ent);
+	else if (Q_stricmp(cmd, "teach") == 0)
+		Cmd_TeachMove(ent);
+	else if (Q_stricmp(cmd, "command") == 0)
+		Cmd_Command(ent);
 	else	// anything that doesn't match a command will be a chat
 		Cmd_Say_f (ent, false, true);
 }

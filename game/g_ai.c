@@ -361,7 +361,6 @@ void FoundTarget (edict_t *self)
 
 	if (!self->combattarget)
 	{
-		gi.dprintf("hunt target?\n");
 		HuntTarget (self);
 		return;
 	}
@@ -433,39 +432,30 @@ qboolean FindTarget (edict_t *self)
 		{
 			if (ent == self)
 			{
-			gi.dprintf("Ent is self\n");
 			continue;
 			}
 			else if (ent == client)
 			{
-				gi.dprintf("Ent is client\n");
 				continue;
 			}
 			else if (!(ent->svflags & SVF_MONSTER))
 			{
-				gi.dprintf("Ent is not a monster\n");
 				continue;
 			}
 			else if (ent->health <= 0)
 			{
-				gi.dprintf("Ent is dead\n");
 				continue;
 			}
 			else if (ent->monsterinfo.aiflags & AI_GOOD_GUY)
 			{
-				gi.dprintf("Ent is ally\n");
 				continue;
 			}
 			else if (!visible(self, ent))
 			{
-				gi.dprintf("Ent is not visible\n");
 				continue;
 			}
-
-			gi.dprintf("assigning %s as enemy\n", ent->classname);
 			self->enemy = ent;
 			FoundTarget(self);
-			gi.dprintf("returning true\n");
 			return true;
 			break;
 		}

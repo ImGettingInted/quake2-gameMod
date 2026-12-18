@@ -419,6 +419,50 @@ void	Use_Silencer (edict_t *ent, gitem_t *item)
 
 //======================================================================
 
+void	Use_Charcoal(edict_t* ent, gitem_t* item)
+{
+	ValidateSelectedItem(ent);
+	gi.dprintf("Monster will now hold the Charcoal.\n");
+	monster_held_item = "Charcoal";
+}
+
+//======================================================================
+
+void	Use_Poison_Barb(edict_t* ent, gitem_t* item)
+{
+	ValidateSelectedItem(ent);
+	gi.dprintf("Monster will now hold the Poison Barb.\n");
+	monster_held_item = "Poison Barb";
+}
+
+//======================================================================
+
+void	Use_Never_Melt_Ice(edict_t* ent, gitem_t* item)
+{
+	ValidateSelectedItem(ent);
+	gi.dprintf("Monster will now hold the Never-Melt Ice.\n");
+	monster_held_item = "Never-Melt Ice";
+}
+
+//======================================================================
+
+void	Use_Magnet(edict_t* ent, gitem_t* item)
+{
+	ValidateSelectedItem(ent);
+	gi.dprintf("Monster will now hold the Magnet.\n");
+	monster_held_item = "Magnet";
+}
+
+//======================================================================
+
+void	Use_Miracle_Seed(edict_t* ent, gitem_t* item)
+{
+	ValidateSelectedItem(ent);
+	gi.dprintf("Monster will now hold the Miracle Seed.\n");
+	monster_held_item = "Miracle Seed";
+}
+
+//======================================================================
 qboolean Pickup_Key (edict_t *ent, edict_t *other)
 {
 	if (coop->value)
@@ -1777,6 +1821,7 @@ always owned, never in the world
 /* precache */ "items/airout.wav"
 	},
 
+	
 /*QUAKED item_ancient_head (.3 .3 1) (-16 -16 -16) (16 16 16)
 Special item that gives +2 to maximum health
 */
@@ -2111,6 +2156,110 @@ tank commander's head
 /* precache */ "items/s_health.wav items/n_health.wav items/l_health.wav items/m_health.wav"
 	},
 
+{
+		NULL,
+		NULL,
+		Use_Charcoal,
+		NULL,
+		NULL,
+		NULL,
+		NULL, 0,
+		NULL,
+		/* icon */		"k_redkey",
+		/* pickup */	"Charcoal",
+				2,
+				0,
+				NULL,
+				IT_STAY_COOP,
+				NULL,
+				NULL,
+				0,
+				/* precache */ ""
+	},
+
+	{
+		NULL,
+		NULL,
+		Use_Poison_Barb,
+		NULL,
+		NULL,
+		NULL,
+		NULL, 0,
+		NULL,
+		/* icon */		"k_comhead",
+		/* pickup */	"Poison Barb",
+				2,
+				0,
+				NULL,
+				IT_STAY_COOP,
+				NULL,
+				NULL,
+				0,
+				/* precache */ ""
+	},
+
+	{
+		NULL,
+		NULL,
+		Use_Never_Melt_Ice,
+		NULL,
+		NULL,
+		NULL,
+		NULL, 0,
+		NULL,
+		/* icon */		"p_adrenaline",
+		/* pickup */	"Never-Melt Ice",
+				2,
+				0,
+				NULL,
+				IT_STAY_COOP,
+				NULL,
+				NULL,
+				0,
+				/* precache */ ""
+	},
+
+	{
+		NULL,
+		NULL,
+		Use_Magnet,
+		NULL,
+		NULL,
+		NULL,
+		NULL, 0,
+		NULL,
+		/* icon */		"i_airstrike",
+		/* pickup */	"Magnet",
+				2,
+				0,
+				NULL,
+				IT_STAY_COOP,
+				NULL,
+				NULL,
+				0,
+				/* precache */ ""
+	},
+
+	{
+		NULL,
+		NULL,
+		Use_Miracle_Seed,
+		NULL,
+		NULL,
+		NULL,
+		NULL, 0,
+		NULL,
+		/* icon */		"k_pyramid",
+		/* pickup */	"Miracle Seed",
+				2,
+				0,
+				NULL,
+				IT_STAY_COOP,
+				NULL,
+				NULL,
+				0,
+				/* precache */ ""
+	},
 	// end of list marker
 	{NULL}
 };

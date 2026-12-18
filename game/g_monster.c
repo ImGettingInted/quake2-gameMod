@@ -510,6 +510,14 @@ enemy as activator.
 */
 void monster_death_use (edict_t *self)
 {
+	if (self->monsterinfo.aiflags & AI_GOOD_GUY)
+	{
+		gi.dprintf("Friendly Monster has died.\n");
+		remove_spawned_monster();
+		set_has_monster(false);
+		strncpy(taught_move, "none", sizeof(taught_move));
+	}
+
 	self->flags &= ~(FL_FLY|FL_SWIM);
 	self->monsterinfo.aiflags &= AI_GOOD_GUY;
 

@@ -760,13 +760,25 @@ void ClientBeginServerFrame (edict_t *ent);
 //
 void player_pain (edict_t *self, edict_t *other, float kick, int damage);
 void player_die (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, vec3_t point);
+
+//
+// mod additions
+//
 void store_monster(char *mon);
-void release_monster();
+void release_monster(edict_t *spawned_monster);
 qboolean has_monster();
 char *get_monster();
 void ED_CallSpawn(edict_t* ent);
 void SP_monster_soldier(edict_t* self);
 void SP_monster_soldier_light(edict_t* self);
+void remove_spawned_monster();
+edict_t *get_spawned_monster();
+void set_has_monster(qboolean boo);
+extern qboolean stored_mon;
+void free_monster();
+extern char taught_move[64];
+extern char* monster_held_item;
+
 
 //
 // g_svcmds.c
@@ -1116,5 +1128,9 @@ struct edict_s
 	// common data blocks
 	moveinfo_t		moveinfo;
 	monsterinfo_t	monsterinfo;
+
+	float dot_timer;
+	char* known_move;
+	char* dot_type;
 };
 

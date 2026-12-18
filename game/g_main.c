@@ -302,12 +302,12 @@ void CheckDMRules (void)
 			if (!g_edicts[i+1].inuse)
 				continue;
 
-			if (cl->resp.score >= fraglimit->value)
-			{
-				gi.bprintf (PRINT_HIGH, "Fraglimit hit.\n");
-				EndDMLevel ();
-				return;
-			}
+if (cl->resp.score >= fraglimit->value)
+{
+	gi.bprintf(PRINT_HIGH, "Fraglimit hit.\n");
+	EndDMLevel();
+	return;
+}
 		}
 	}
 }
@@ -318,21 +318,21 @@ void CheckDMRules (void)
 ExitLevel
 =============
 */
-void ExitLevel (void)
+void ExitLevel(void)
 {
 	int		i;
-	edict_t	*ent;
-	char	command [256];
+	edict_t* ent;
+	char	command[256];
 
-	Com_sprintf (command, sizeof(command), "gamemap \"%s\"\n", level.changemap);
-	gi.AddCommandString (command);
+	Com_sprintf(command, sizeof(command), "gamemap \"%s\"\n", level.changemap);
+	gi.AddCommandString(command);
 	level.changemap = NULL;
 	level.exitintermission = 0;
 	level.intermissiontime = 0;
-	ClientEndServerFrames ();
+	ClientEndServerFrames();
 
 	// clear some things before going to next level
-	for (i=0 ; i<maxclients->value ; i++)
+	for (i = 0; i < maxclients->value; i++)
 	{
 		ent = g_edicts + 1 + i;
 		if (!ent->inuse)
@@ -350,22 +350,22 @@ G_RunFrame
 Advances the world by 0.1 seconds
 ================
 */
-void G_RunFrame (void)
+void G_RunFrame(void)
 {
 	int		i;
-	edict_t	*ent;
+	edict_t* ent;
 
 	level.framenum++;
-	level.time = level.framenum*FRAMETIME;
+	level.time = level.framenum * FRAMETIME;
 
 	// choose a client for monsters to target this frame
-	AI_SetSightClient ();
+	AI_SetSightClient();
 
 	// exit intermissions
 
 	if (level.exitintermission)
 	{
-		ExitLevel ();
+		ExitLevel();
 		return;
 	}
 
@@ -374,30 +374,121 @@ void G_RunFrame (void)
 	// even the world gets a chance to think
 	//
 	ent = &g_edicts[0];
-	for (i=0 ; i<globals.num_edicts ; i++, ent++)
+	for (i = 0; i < globals.num_edicts; i++, ent++)
 	{
 		if (!ent->inuse)
 			continue;
 
 		level.current_entity = ent;
 
-		VectorCopy (ent->s.origin, ent->s.old_origin);
+		VectorCopy(ent->s.origin, ent->s.old_origin);
 
 		// if the ground entity moved, make sure we are still on it
 		if ((ent->groundentity) && (ent->groundentity->linkcount != ent->groundentity_linkcount))
 		{
 			ent->groundentity = NULL;
-			if ( !(ent->flags & (FL_SWIM|FL_FLY)) && (ent->svflags & SVF_MONSTER) )
+			if (!(ent->flags & (FL_SWIM | FL_FLY)) && (ent->svflags & SVF_MONSTER))
 			{
-				M_CheckGround (ent);
+				M_CheckGround(ent);
 			}
 		}
 
 		if (i > 0 && i <= maxclients->value)
 		{
-			ClientBeginServerFrame (ent);
+			ClientBeginServerFrame(ent);
 			continue;
 		}
+
+		// add status effects here
+		if (ent->dot_type != NULL)
+		{
+			if (Q_stricmp(ent->dot_type, "poison") == 0)
+			{
+				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
+				{
+					if ((int)(level.time * 10) % 5 == 0)
+					{
+						gi.dprintf("%s is taking Poison damage!", ent->classname);
+						T_Damage(ent, ent, ent, vec3_origin, ent->s.origin, vec3_origin, 1, 0, DAMAGE_NO_ARMOR, MOD_UNKNOWN);
+					}
+					else if (ent->dot_timer < level.time)
+					{
+						ent->dot_type = "none";
+						ent->dot_timer = 0;
+					}
+				}
+			}
+
+			if (Q_stricmp(ent->dot_type, "burn") == 0)
+			{
+				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
+				{
+					if ((int)(level.time * 10) % 5 == 0)
+					{
+						gi.dprintf("%s is taking burn damage!", ent->classname);
+						T_Damage(ent, ent, ent, vec3_origin, ent->s.origin, vec3_origin, 1, 0, DAMAGE_NO_ARMOR, MOD_UNKNOWN);
+					}
+					else if (ent->dot_timer < level.time)
+					{
+						ent->dot_type = "none";
+						ent->dot_timer = 0;
+					}
+				}
+			}
+
+			if (Q_stricmp(ent->dot_type, "paralysis") == 0)
+			{
+				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
+				{
+					if ((int)(level.time * 10) % 2 == 0)
+					{
+						gi.dprintf("%s is paralyzed!", ent->classname);
+						continue;
+					}
+					else if (ent->dot_timer < level.time)
+					{
+						ent->dot_type = "none";
+						ent->dot_timer = 0;
+					}
+				}
+			}
+
+			if (Q_stricmp(ent->dot_type, "sleep") == 0)
+			{
+				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
+				{
+					if ((int)(level.time * 10) % 2 == 0)
+					{
+						gi.dprintf("%s is asleep!", ent->classname);
+						continue;
+					}
+					else if (ent->dot_timer < level.time)
+					{
+						ent->dot_type = "none";
+						ent->dot_timer = 0;
+					}
+				}
+			}
+
+			if (Q_stricmp(ent->dot_type, "frozen") == 0)
+			{
+				if (ent->inuse && ent->health > 0 && ent->dot_timer > level.time)
+				{
+					if ((int)(level.time * 10) % 2 == 0)
+					{
+						gi.dprintf("%s is frozen!", ent->classname);
+						continue;
+					}
+					else if (ent->dot_timer < level.time)
+					{
+						ent->dot_type = "none";
+						ent->dot_timer = 0;
+					}
+				}
+			}
+
+			}
+		
 
 		G_RunEntity (ent);
 	}

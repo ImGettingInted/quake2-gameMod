@@ -333,17 +333,25 @@ void blaster_touch (edict_t *self, edict_t *other, cplane_t *plane, csurface_t *
 	}
 		if (!catch || !other->enemy)
 			T_Damage (other, self, self->owner, self->velocity, self->s.origin, plane->normal, self->dmg, 1, DAMAGE_ENERGY, mod);
-		else if (other->enemy)
+		else if (other->svflags & SVF_MONSTER)
 		{
-			if (has_monster() == true)
+			if (has_monster() == true || get_spawned_monster() != NULL)
 			{
 				gi.centerprintf(self->owner, "Failed to Catch: Already Have a Monster");
 			}
 			else
 			{
-				gi.centerprintf(self->owner, "Catching: %s \n", other->classname);
-				store_monster(other->classname);
-				T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 9999, 1, DAMAGE_ENERGY, mod);
+				
+				if (!(Q_stricmp(other->classname, "Friendo") == 0))
+				{
+					gi.centerprintf(self->owner, "Catching: %s \n", other->classname);
+					store_monster(other->classname);
+					T_Damage(other, self, self->owner, self->velocity, self->s.origin, plane->normal, 9999, 1, DAMAGE_ENERGY, mod);
+				}
+				else
+				{
+					gi.centerprintf(self->owner, "Cant catch a monster you already have");
+				}
 			}
 		}
 		else

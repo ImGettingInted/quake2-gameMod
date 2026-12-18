@@ -607,6 +607,11 @@ but is called after each death and level change in deathmatch
 void InitClientPersistant (gclient_t *client)
 {
 	gitem_t		*item;
+	gitem_t		*item2;
+	gitem_t		*item3;
+	gitem_t		*item4;
+	gitem_t		*item5;
+	gitem_t		*item6;
 
 	memset (&client->pers, 0, sizeof(client->pers));
 
@@ -615,6 +620,26 @@ void InitClientPersistant (gclient_t *client)
 	client->pers.inventory[client->pers.selected_item] = 1;
 
 	client->pers.weapon = item;
+
+	item2 = FindItem("Charcoal");
+	client->pers.selected_item = ITEM_INDEX(item2);
+	client->pers.inventory[client->pers.selected_item] = 1;
+
+	item3 = FindItem("Poison Barb");
+	client->pers.selected_item = ITEM_INDEX(item3);
+	client->pers.inventory[client->pers.selected_item] = 1;
+
+	item4 = FindItem("Never-Melt Ice");
+	client->pers.selected_item = ITEM_INDEX(item4);
+	client->pers.inventory[client->pers.selected_item] = 1;
+
+	item5 = FindItem("Magnet");
+	client->pers.selected_item = ITEM_INDEX(item5);
+	client->pers.inventory[client->pers.selected_item] = 1;
+
+	item6 = FindItem("Miracle Seed");
+	client->pers.selected_item = ITEM_INDEX(item6);
+	client->pers.inventory[client->pers.selected_item] = 1;
 
 	client->pers.health			= 100;
 	client->pers.max_health		= 100;

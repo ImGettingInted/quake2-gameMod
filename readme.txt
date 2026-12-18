@@ -5,11 +5,28 @@ capture them, and store them to be released later. Only one monster can be
 held at a time. In order to release a monster, you must use the command 
 "release" (I recommend binding it to the F key). 
 
+Different Moves known to monsters:
+
+Poison Sting - Inflicts Poison status effect
+Will-O-Wisp - Inflicts Burn status effect
+Stun Spore - Inflicts Paralysis status effect
+Ice Beam - Inflicts Frozen status effect
+Spore - Inflicts Sleep status effect
+Sleep Powder - Inflicts Sleep status effect
+Searing Shot - Inflicts Burn status effect
+Gunk Shot - Inflicts Poison status effect
+Discharge - Inflicts Paralysis effect
+Blizzard - Inflicts Frozen effect
 
 
 
+Items monsters can hold:
 
-
+Charcoal - Boosts attack of Fire type moves.
+Poison Barb - Boosts attack of Poison type moves
+Never-Melt Ice - Boosts attack of Ice type moves
+Magnet - Boosts attack of Electric type moves
+Miracle Seed - Boosts attack of Grass type moves
 
 
 
